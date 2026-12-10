@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cluster Explorer Demo</title>
+    <!-- Keep these paths aligned with the CSS files in your documentation project. -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/legend.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/metrics.css">
+    <link rel="stylesheet" href="css/node_display.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/button.css">
+    <!-- The renderer runs first; app.js waits for its data/render promise. -->
+    <script src="js/render-nodes.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+<header class="page-header">
+    <center>
+        <h1>Cluster Explorer</h1>
+        <p>Demo University</p>
+        <p class="demo-notice">
+    <span class="demo-label">DEMO</span>
+    Interactive demonstration using sample cluster data
+    <br>
+    <a href="../" class="docs-link">
+        ← Back to Documentation
+    </a>
+</p>
+        
+    </center>
+</header>
+
+<main>
+    <section class="dashboard">
+        <strong><span style="color: var(--dashboard-header);">Filters</span></strong>
+        <div class="dashboard-controls">
+            <div class="dashboard-filter">
+                <label for="partition">Partition:</label>
+                <select id="partition" name="partition">
+                    <option value="">All Partitions</option>
+                </select>
+            </div>
+            <div class="dashboard-filter">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter username">
+            </div>
+            <div class="dashboard-filter">
+                <label><input type="checkbox" id="show-matching-nodes"> Show only nodes with highlighted resources</label>
+                <label><input type="checkbox" id="hide-fully-utilized"> Hide fully utilized nodes</label>
+                <label><input type="checkbox" id="hide-unavailable-nodes"> Hide down/draining nodes</label>
+            </div>
+        </div>
+        <div class="dashboard-info">
+            <div class="dashboard-info-section">
+                <h4>Resource Allocation Legend</h4>
+                <div class="legend-entries">
+                    <div class="legend-entry"><span class="legend-swatch cpu-other"></span><span>Resource Usage</span></div>
+                    <div class="legend-entry"><span class="legend-swatch cpu-selected"></span><span>Resource usage matching filters</span></div>
+                    <div class="legend-entry"><span class="legend-swatch unallocated"></span><span>Unallocated resources</span></div>
+                    <div class="legend-entry"><span class="legend-swatch unavailable"></span><span>Down/draining node</span></div>
+                </div>
+            </div>
+            <div class="dashboard-info-section">
+                <h4>Node Annotations</h4>
+                <div class="reason-entries">
+                    <div class="reason-entry"><span class="reason-code">+</span><span class="reason-text">Buy-in Node</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="metrics-panel">
+        <div class="metrics-group">
+            <h3>Cluster Overview</h3>
+            <div class="metrics-grid">
+                <div class="metric"><span class="metric-value" id="total-nodes">0</span><span class="metric-label">Total Nodes</span></div>
+                <div class="metric"><span class="metric-value" id="unavailable-nodes">0</span><span class="metric-label">Down / Draining</span></div>
+                <div class="metric"><span class="metric-value" id="total-cpus">0</span><span class="metric-label">Total CPUs</span></div>
+                <div class="metric"><span class="metric-value" id="allocated-cpus">0</span><span class="metric-label">CPUs Allocated</span></div>
+                <div class="metric"><span class="metric-value" id="total-gpus">0</span><span class="metric-label">Total GPUs</span></div>
+                <div class="metric"><span class="metric-value" id="allocated-gpus">0</span><span class="metric-label">GPUs Allocated</span></div>
+            </div>
+        </div>
+        <div class="metrics-divider"></div>
+        <div class="metrics-group">
+            <h3>Current View</h3>
+            <div class="metrics-grid">
+                <div class="metric"><span class="metric-value" id="visible-nodes">0</span><span class="metric-label">Visible Nodes</span></div>
+                <div class="metric"><span class="metric-value" id="visible-cpus">0</span><span class="metric-label">Visible CPUs</span></div>
+                <div class="metric"><span class="metric-value" id="visible-gpus">0</span><span class="metric-label">Visible GPUs</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="node-sections"></div>
+    <section class="reason-legend" id="reason-legend" hidden>
+        <h3>Down/Drain* Node Reasons</h3>
+        <div id="reason-entries"></div>
+        <p class="reason-footnote">* Nodes in the DRAIN state will wait for all running jobs to complete and will not accept new jobs without manual intervention.</p>
+    </section>
+</main>
+
+<div id="node-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modal-node-name">Node Details</h2>
+            <button id="modal-close" class="modal-close">&times;</button>
+        </div>
+        <div id="modal-node-details"></div>
+    </div>
+</div>
+</body>
+</html>
+
+

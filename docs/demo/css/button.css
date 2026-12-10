@@ -1,0 +1,23 @@
+.docs-return {
+    padding: 16px 24px;
+    width: 95%;
+}
+
+.docs-return-button {
+    display: inline-block;
+    padding: 12px 22px;
+    background-color: #586BA4; /* UA red */
+    color: white !important;
+    border: 2px solid #324376;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    text-decoration: none !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s ease;
+}
+
+.docs-return-button:hover {
+    background-color: #324376;
+    color: white !important;
+}

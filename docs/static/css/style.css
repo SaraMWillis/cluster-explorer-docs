@@ -1,0 +1,27 @@
+:root  > * {
+  --dark: #324376;
+  --light: #E5F4E3;
+  --bold: #F76C5E;
+  --bright: #F68E5F;
+  --warm: #F78764;
+  --cool: #586BA4;
+ 
+   --md-accent-fg-color: var(--bright);
+   --md-accent-fg-color--transparent: var(--dark);
+   --md-default-bg-color--light: var(--light);
+
+
+  --md-primary-fg-color:        var(--bold);
+  --md-primary-fg-color--light: #ECB7B7;
+  --md-primary-fg-color--dark:  var(--warm);
+}
+
+.md-footer-meta {
+    background-color: var(--light);
+}
+
+.md-typeset .md-button--primary {
+    background-color: var(--dark);
+    color: var(--bright);
+    hover: var(--cool
+}

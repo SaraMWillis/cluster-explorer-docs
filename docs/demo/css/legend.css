@@ -1,0 +1,96 @@
+/* ---- Information panels ---- */
+
+
+.info-panels {
+    display: flex;
+    gap: 20px;
+    width: 95%;
+    margin: 16px auto 30px;
+    align-items: stretch;
+}
+
+.info-panel {
+    flex: 1;
+    min-width: 0;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.info-panel h3 {
+    margin: 0 0 16px;
+    font-size: 15px;
+}
+
+.info-divider {
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
+}
+
+.reason-legend {
+    background-color: var(--reason-background);
+    padding: 20px;
+    width: 95%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 16px auto 30px;
+    box-sizing: border-box;
+}
+
+.reason-footnote {
+    font-size: 12px;
+}
+
+.reason-entries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}
+
+.legend-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reason-entry,
+.legend-entry {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.legend-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.cpu-selected {
+    background-color: var(--selected-allocation);
+}
+
+.cpu-other {
+    background-color: var(--other-allocation);
+}
+
+.gpu-selected {
+    background-color: #D6A65D;
+}
+
+.gpu-other {
+    background-color: #668FB2;
+}
+
+.unallocated {
+    background-color: var(--unallocated);
+    border: 1px solid #c5c5c5;
+}
+
+.unavailable {
+    background-color: #dc5353;
+}

@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cluster Explorer</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/legend.css">
+        <link rel="stylesheet" href="css/dashboard.css">
+        <link rel="stylesheet" href="css/metrics.css">
+        <link rel="stylesheet" href="css/node_display.css">
+        <link rel="stylesheet" href="css/modal.css">
+    <script src="js/app.js"></script>
+</head>
+
+<body>
+
+<header class="page-header">
+    <center>
+    <h1>Cluster Explorer</h1>
+        <p>System Institution</p>
+    </center>
+</header>
+
+<main>
+
+<section class="dashboard">
+    <strong><span style="color: var(--dashboard-header);">Filters</span></strong>
+    
+    <div class="dashboard-controls">
+        
+        {% if clusters|length > 1 %}
+        <div class="dashboard-filter">
+            <label for="cluster-select">Cluster:</label>
+            <select id="cluster-select">
+                {% for cluster_id, cluster in clusters.items() %}
+                    <option value="{{ cluster_id }}"
+                        {% if cluster_id == selected_cluster %}selected{% endif %}>
+                        {{ cluster.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+        <div class="dashboard-filter">
+            
+            <label for="partition">Partition:</label>
+            <select id="partition" name="partition">
+            <option value="">All Partitions</option>
+            {% for partition in partitions %}
+                <option value="{{ partition }}">
+                    {{ partition }}
+                </option>
+            {% endfor %}
+            </select>
+        </div>
+        <div class="dashboard-filter">
+            <label for="username">Username:</label>
+            <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter username"
+            >
+        </div>
+        <div class="dashboard-filter">
+            <input type="checkbox" id="show-matching-nodes">
+            <label for="show-matching-nodes">
+            Show only nodes with highlighted resources
+            </label>
+    
+        <label>
+        <input type="checkbox" id="hide-fully-utilized">
+        Hide fully utilized nodes
+        </label>
+        <label>
+            <input type="checkbox" id="hide-unavailable-nodes">
+            Hide down/draining nodes
+        </label>
+        </div>
+        
+    </div>
+    <div class="dashboard-info">
+        <div class="dashboard-info-section">
+            <h4>Resource Allocation Legend</h4>
+
+        <div class="legend-entries">
+        <div class="legend-entry">
+                <span class="legend-swatch cpu-other"></span>
+                <span>Resource Usage</span>
+        </div>
+
+        
+            <div class="legend-entry">
+                <span class="legend-swatch cpu-selected"></span>
+                <span>Resource usage matching filters</span>
+            </div>
+
+            <div class="legend-entry">
+                <span class="legend-swatch unallocated"></span>
+                <span>Unallocated resources</span>
+            </div>
+
+            <div class="legend-entry">
+                <span class="legend-swatch unavailable"></span>
+                <span>Down/draining node</span>
+            </div>
+        </div>
+        </div>
+        <div class="dashboard-info-section">
+            <h4>Node Annotations</h4>
+
+        <div class="reason-entries">
+            {% for a in system_customization.node_annotations.values() | unique(attribute='legend') %}
+                <div class="reason-entry">
+                    <span class="reason-code">{{ a.annotation }}</span>
+                    <span class="reason-text">{{ a.legend }}</span>
+                </div>
+            {% endfor %}
+        </div>
+        </div>
+    </div>
+</section>
+
+<section class="metrics-panel">
+    <div class="metrics-group">
+        <h3>Cluster Overview</h3>
+        <div class="metrics-grid">
+            <div class="metric">
+                <span class="metric-value" id="total-nodes">0</span>
+                <span class="metric-label">Total Nodes</span>
+            </div>
+            <div class="metric">
+                <span class="metric-value" id="unavailable-nodes">0</span>
+                <span class="metric-label">Down / Draining</span>
+            </div>
+            <div class="metric">
+                <span class="metric-value" id="total-cpus">0</span>
+                <span class="metric-label">Total CPUs</span>
+            </div>
+            <div class="metric">
+                <span class="metric-value" id="allocated-cpus">0</span>
+                <span class="metric-label">CPUs Allocated</span>
+            </div>
+            <div class="metric">
+                <span class="metric-value" id="total-gpus">0</span>
+                <span class="metric-label">Total GPUs</span>
+            </div>
+            <div class="metric">
+                <span class="metric-value" id="allocated-gpus">0</span>
+                <span class="metric-label">GPUs Allocated</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="metrics-divider"></div>
+
+    <div class="metrics-group">
+        <h3>Current View</h3>
+        <div class="metrics-grid">
+            <div class="metric">
+                <span class="metric-value" id="visible-nodes">0</span>
+                <span class="metric-label">Visible Nodes</span>
+            </div>
+            <div class="metric">
+                <span class="metric-value" id="visible-cpus">0</span>
+                <span class="metric-label">Visible CPUs</span>
+            </div>
+            <div class="metric">
+                <span class="metric-value" id="visible-gpus">0</span>
+                <span class="metric-label">Visible GPUs</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Removing as I experiment with integrating the legend/annotations in with the dashboard section. 
+
+<section class="info-panels">
+    <div class="info-panel">
+        <h3>Resource Allocation Legend</h3>
+
+        <div class="legend-entries">
+        <div class="legend-entry">
+                <span class="legend-swatch cpu-other"></span>
+                <span>Resource Usage</span>
+        </div>
+
+        
+            <div class="legend-entry">
+                <span class="legend-swatch cpu-selected"></span>
+                <span>Resource usage matching filters</span>
+            </div>
+
+            <div class="legend-entry">
+                <span class="legend-swatch unallocated"></span>
+                <span>Unallocated resources</span>
+            </div>
+
+            <div class="legend-entry">
+                <span class="legend-swatch unavailable"></span>
+                <span>Down/draining node</span>
+            </div>
+        </div>
+    </div>
+    <div class="info-panel">
+        <h3>Node Annotations</h3>
+
+        <div class="reason-entries">
+            {% for a in system_customization.node_annotations.values() | unique(attribute='legend') %}
+                <div class="reason-entry">
+                    <span class="reason-code">{{ a.annotation }}</span>
+                    <span class="reason-text">{{ a.legend }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+-->
+
+</section>
+
+    {% for node_type_key, node_type in system_customization.node_types.items() %}
+
+        <section class="node-section">
+
+            <div class="node-section-header">
+                <h2>{{ node_type.name }}</h2>
+
+                <div class="node-sort-control">
+                    <label>Sort:</label>
+                    <select class="node-sort">
+                        <option value="desc">Most utilized first</option>
+                        <option value="asc">Least utilized first</option>
+                    </select>
+                </div>
+            </div>
+
+            {% for node in cluster_data.values() | sort(attribute='utilization', reverse=true) %}
+                {% if node.type == node_type_key %}
+
+
+                    <div class="node {{ node.state | lower }}"
+                        data-node-name="{{ node.name }}"
+                        data-total-cpus="{{ node.effective_cpus }}"
+                        data-allocated-cpus="{{ node.alloc_cpus }}"
+                        data-total-gpus="{{ node.gpus_on_node or 0 }}"
+                        data-allocated-gpus="{{ node.gpus_allocated or 0 }}"
+                        data-partitions='{{ node.PARTITIONS | tojson }}'
+                        data-users='{{ node.USERS | tojson }}'
+                        data-node-state="{{ node.state }}"
+                        data-node-type="{{ system_customization.node_types[node.type].name }}"
+                        data-node-reason="{{ node.reason or '' }}"
+                        data-node-features='{{ node.features | tojson }}'
+                        data-node-gres="{{ node.gres or '' }}"
+                        data-node-annotation="{{ node.annotation or '' }}"
+                        data-node-modal-annotation="{{ node.modal_display_annotation or '' }}"
+                        data-utilization="{{ node.utilization }}"
+                        data-gpu-utilization="{{ node.gpu_utilization if node.gpu_utilization is not none else '' }}"
+                        data-node-jobs='{{ node.JOBS | tojson }}'>
+
+                        <span class="node-name">
+                            {{ node.name }}
+                            {{ node.annotation }}
+                        </span>
+
+                        <!-- Commenting out. This functions, but I want to try to redefine bar usage
+                        <div class="utilization-bar">
+                            <div class="utilization-fill"
+                                 style="width: {{ node.utilization }}%">
+                            </div>
+                        </div>
+                        -->
+                        <div class="utilization-container">
+
+    <!-- CPU utilization -->
+    <div class="cpu-utilization">
+    <div class="utilization-track">
+        <div class="utilization-bar"
+             style="width: {{ node.effective_cpus / max_cpus * 100 }}%">
+            <div class="utilization-fill other-allocation"></div>
+            <div class="utilization-fill selected-allocation"></div>
+        </div>
+    </div>
+
+    <span class="utilization-value {{ node.state | lower }}">
+        {{ "%.2f"|format(node.utilization) }}%
+    </span>
+</div>
+
+<div class="gpu-utilization">
+    {% if node.gpu_utilization is not none %}
+        <div class="utilization-track">
+            <div class="utilization-bar"
+                 style="width: {{ node.gpus_on_node / max_gpus * 100 }}%">
+                <div class="utilization-fill other-allocation"></div>
+                <div class="utilization-fill selected-allocation"></div>
+            </div>
+        </div>
+
+        <span class="gpu-utilization-value">
+            {{ "%.1f"|format(node.gpu_utilization) }}%
+        </span>
+    {% endif %}
+</div>
+
+</div>
+
+                        <span class="node-state">
+                            {{ node.state }}
+                            {% if node.node_code %}
+                                [{{ node.node_code }}]
+                            {% endif %}
+                        </span>
+
+                    </div>
+
+                {% endif %}
+            {% endfor %}
+
+        </section>
+
+    {% endfor %}
+
+    <section class="reason-legend">
+
+        <h3>Down/Drain* Node Reasons</h3>
+
+        {% for reason, code in reason_dict.items() %}
+            <div class="reason-entry">
+                <span class="reason-code">[{{ code }}]</span>
+                <span class="reason-text">{{ reason }}</span>
+            </div>
+        {% endfor %}
+
+        <p class="reason-footnote">
+            * Nodes in the DRAIN state will wait for all running jobs to complete
+            and will not accept new jobs without manual intervention.
+        </p>
+
+    </section>
+    <hl>
+
+</main>
+
+<!-- Node details modal -->
+<div id="node-modal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modal-node-name">Node Details</h2>
+            <button id="modal-close" class="modal-close">&times;</button>
+        </div>
+
+        <div id="modal-node-details">
+            <!-- Node details will be inserted here by JavaScript -->
+        </div>
+
+    </div>
+
+</div>
+{% endif %}
+</body>
+</html>

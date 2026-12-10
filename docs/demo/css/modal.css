@@ -1,0 +1,132 @@
+/* ---- Clickable nodes ---- */
+
+
+
+
+/* ---- Node details modal ---- */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background-color: var(--modal-background);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: #fcfcfc;
+    color: #3a3a3d;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid #393d48;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #393d48;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+
+
+
+.modal-header h2 {
+    margin: 0;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: #e5e7eb;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 0 5px;
+}
+
+.modal-close:hover {
+    color: white;
+}
+
+/* ---- Node detail layout ---- */
+
+.modal-content h3 {
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    color: var(--modal-h3);
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.detail-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.detail-label {
+    font-size: 12px;
+    color: #49111C;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+
+/* ---- Running jobs table ---- */
+
+.jobs-table-container {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.jobs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.jobs-table th,
+.jobs-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #393d48;
+}
+
+.jobs-table th {
+    color: #9ca3af;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.jobs-table td {
+    color: #292e39;
+}
+
+.jobs-table tbody tr:hover {
+    background-color: var(--modal-hover);
+}
+
+.no-jobs {
+    color: #9ca3af;
+    font-size: 14px;
+}

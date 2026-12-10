@@ -1,0 +1,233 @@
+:root {
+
+    /* ---- Palette Colors ---- */
+    --dark: #083d77;
+    --light: #d9f7fa;
+    --bold: #DA4167;
+    --bright: #F4D35E;
+    --warm: #f78764;
+
+    /* ---- University Colors ---- */
+    --ua-blue: #0C234B;
+    --ua-red: #AB0520;
+    --ua-tinta: #03132E;
+    --ua-azurite: #1E5288;
+    --ua-arroyo: #106AB1;
+    --ua-rain: #81CEEB;
+    --ua-sonoran: #850000;
+    --ua-bougainvillea: #C62840;
+    --ua-saguaro: #7F8B5A;
+    --ua-shade: #3F7A7A;
+    --ua-brick: #85372B; 
+    --ua-cloud: #E5EFF7;
+    --ua-caliche: #F2EFEA;
+
+
+    /* ---- Backgrounds ---- */
+    --background: #ffffff;
+    --hover: #f6f2f0; 
+    --surface: #fbfbfb;
+
+    --header-background: var(--ua-blue);
+
+    --dashboard-background: var(--ua-cloud);
+    --legend-background: rgba(252, 252, 252, 0.85);
+    --modal-background: rgba(237, 237, 237, 0.7);
+    --reason-background: var(--ua-cloud);
+
+
+    /* ---- Text ---- */
+    --big-titles: white;
+    --subtitles: white;
+    --text-primary: var(--dark);
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    --text-light: #f5f5f5;
+
+    --dashboard-header: var(--ua-blue);
+    --dashboard-text: var(--ua-blue);
+    --dashboard-label: var(--ua-blue);
+
+    --modal-h3: var(--ua-arroyo);
+    --modal-hover: var(--light);
+
+    /* ---- Borders ---- */
+    --border: #c2d0d7;
+
+    /* --- Containers --- */
+    
+ 
+
+    /* ---- Node Fill ---- */
+    --other-allocation: #368F8B;       /* Fresh teal */
+    --selected-allocation: #F2A66F;    /* Soft apricot */
+    --unallocated: #E9E5DC;            /* Warm neutral */
+    --down-drain-node-text: #842029;
+    --down-drain-utilization: #dc5353;
+
+}
+
+
+
+
+body {
+    font-family: "Inter", "Andele Mono", monospace;
+    background-color: var(--background);
+    color: var(--text-primary);
+    margin: 40px;
+}
+
+
+/*               Header Formatting                    */
+
+.page-header {
+    background-color: var(--header-background);
+    text-align: center;
+    width: 95%;
+    margin: 30px auto;
+    padding: 28px 60px;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+.page-header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+.page-header p {
+    margin: 0;
+    font-size: 15px;
+}
+
+
+header {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+}
+
+header h1 {
+    margin-bottom: 5px;
+    color: var(--big-titles);
+}
+
+header p {
+    color: var(--subtitles);
+}
+
+
+
+
+
+/*                  Node Section                     */
+.node-section {
+    margin-bottom: 40px;
+    max-height: 65vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    padding: 16px 20px;
+    margin: 20px auto;
+
+    width: 95%;
+    box-sizing: border-box;
+}
+
+
+.node-section-header {
+    position: sticky;
+    top: -16px;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    background: var(--surface);
+    padding: 16px 0 12px;
+    margin: -16px 0 16px;
+
+    border-bottom: 1px solid var(--border);
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.node-section-header h2 {
+    margin: 0;
+}
+
+.node-sort-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+
+.demo-notice {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 1rem !important;
+    padding: 14px 22px;
+    background-color: #fff4d6;
+    border: 1px solid #e5c46a;
+    border-left: 5px solid #ab0520;
+    border-radius: 6px;
+    color: #57451b;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.demo-notice-text {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.demo-label {
+    padding: 4px 8px;
+    background-color: #ab0520;
+    color: white;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.docs-link {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #ab0520;
+    color: white !important;
+    border: 1px solid #8b001a;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease;
+}
+
+.docs-link:hover {
+    background-color: #8b001a;
+}
+
+
+
+
+
+
+
+
+
+
+
