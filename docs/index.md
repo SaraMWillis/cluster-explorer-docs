@@ -2,9 +2,6 @@
 icon: material/book-open-variant
 ---
 
-
-[Subscribe to our newsletter](#){ .md-button .md-button--primary }
-
 # Cluster Explorer
 
 Cluster Explorer is a web application developed to provide users with an interactive view of an HPC compute cluster's resources and node availability. 
